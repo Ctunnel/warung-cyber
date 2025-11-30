@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER TUNNEL STORE - Solusi Internet Mudah dan Murah</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>CYBER TUNNEL STORE</span>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#home" class="nav-link active">Beranda</a></li>
+                    <li><a href="#semua-produk" class="nav-link">Semua Produk</a></li>
+                    <li><a href="#paket-murah" class="nav-link">Paket Murah</a></li>
+                    <li><a href="#config-free" class="nav-link">Config Free</a></li>
+                    <li><a href="#admin" class="nav-link">Admin</a></li>
+                </ul>
+            </nav>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+            <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="#home" class="nav-link" onclick="toggleMobileMenu()">Beranda</a></li>
+            <li><a href="#semua-produk" class="nav-link" onclick="toggleMobileMenu()">Semua Produk</a></li>
+            <li><a href="#paket-murah" class="nav-link" onclick="toggleMobileMenu()">Paket Murah</a></li>
+            <li><a href="#config-free" class="nav-link" onclick="toggleMobileMenu()">Config Free</a></li>
+            <li><a href="#admin" class="nav-link" onclick="toggleMobileMenu()">Admin</a></li>
+        </ul>
+    </div>
+
+    <!-- Shopping Cart -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Keranjang Belanja</h3>
+            <button class="close-cart" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be added here dynamically -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">Rp 0</span>
+            </div>
+            <button class="checkout-btn" onclick="proceedToCheckout()">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="cyber-border">
+                        <h1>CYBER TUNNEL STORE</h1>
+                        <p class="hero-subtitle">Solusi Internet Mudah dan Murah</p>
+                        <p class="hero-description">
+                            Full Garansi Akun - Cyber Tunnel Store tempatnya<br>
+                            Checkout langsung ke kontak WhatsApp kami
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="https://wa.me/6287816665405" class="btn btn-primary glow-effect">
+                                <i class="fab fa-whatsapp"></i> Hubungi Kami
+                            </a>
+                            <a href="#semua-produk" class="btn btn-secondary">
+                                <i class="fas fa-shopping-bag"></i> Lihat Produk
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Keamanan Terjamin</h3>
+                        <p>Perlindungan data dan privasi Anda adalah prioritas kami</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <h3>Kecepatan Tinggi</h3>
+                        <p>Koneksi internet super cepat dan stabil</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-headset"></i>
+                        <h3>Support 24/7</h3>
+                        <p>Tim support siap membantu Anda kapan saja</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="semua-produk" class="products">
+            <div class="container">
+                <h2>Semua Produk</h2>
+                <div class="product-filters">
+                    <button class="filter-btn active" onclick="filterProducts('all')">Semua Produk</button>
+                    <button class="filter-btn" onclick="filterProducts('premium')">Akun Premium</button>
+                    <button class="filter-btn" onclick="filterProducts('xl')">Paket XL Murah</button>
+                    <button class="filter-btn" onclick="filterProducts('active')">Masa Aktif</button>
+                </div>
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Paket Murah Section -->
+        <section id="paket-murah" class="paket-murah">
+            <div class="container">
+                <h2>Paket Internet Murah</h2>
+                <div class="paket-grid">
+                    <div class="paket-card">
+                        <h3>XL Conference</h3>
+                        <div class="paket-details">
+                            <p><i class="fas fa-calendar"></i> 7 hari</p>
+                            <p><i class="fas fa-database"></i> 15 GB</p>
+                            <p><i class="fas fa-redo"></i> Bisa di refill</p>
+                        </div>
+                        <div class="paket-price">
+                            <p>Paket Only: Rp 15.000</p>
+                            <p>+ Config 7 hari: Rp 18.000</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="addToCart('XL Conference', 18000)">Tambah ke Keranjang</button>
+                    </div>
+                    <div class="paket-card">
+                        <h3>XL EDU</h3>
+                        <div class="paket-details">
+                            <p><i class="fas fa-calendar"></i> 7 hari</p>
+                            <p><i class="fas fa-database"></i> 15 GB</p>
+                            <p><i class="fas fa-redo"></i> Bisa di refill</p>
+                        </div>
+                        <div class="paket-price">
+                            <p>Paket Only: Rp 15.000</p>
+                            <p>+ Config 7 hari: Rp 15.000</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="addToCart('XL EDU', 15000)">Tambah ke Keranjang</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Config Free Section -->
+        <section id="config-free" class="config-free">
+            <div class="container">
+                <h2>Config Gratis</h2>
+                <div class="config-grid">
+                    <div class="config-card">
+                        <h3>XL EDUKASI</h3>
+                        <p>Config gratis untuk XL EDUKASI</p>
+                        <button class="btn btn-secondary" onclick="downloadConfig('XL EDUKASI')">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                    <div class="config-card">
+                        <h3>XL Conference</h3>
+                        <p>Config gratis untuk XL Conference</p>
+                        <button class="btn btn-secondary" onclick="downloadConfig('XL Conference')">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                    <div class="config-card">
+                        <h3>Pro Campion</h3>
+                        <p>Config gratis untuk Pro Campion</p>
+                        <button class="btn btn-secondary" onclick="downloadConfig('Pro Campion')">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                    <div class="config-card">
+                        <h3>UDP</h3>
+                        <p>Config gratis untuk UDP</p>
+                        <button class="btn btn-secondary" onclick="downloadConfig('UDP')">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                    <div class="config-card">
+                        <h3>AXIS MUSIK</h3>
+                        <p>Config gratis untuk AXIS MUSIK</p>
+                        <button class="btn btn-secondary" onclick="downloadConfig('AXIS MUSIK')">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                    <div class="config-card">
+                        <h3>AXIS VIDIO</h3>
+                        <p>Config gratis untuk AXIS VIDIO</p>
+                        <button class="btn btn-secondary" onclick="downloadConfig('AXIS VIDIO')">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Review Section -->
+        <section class="review">
+            <div class="container">
+                <h2>Ulasan Pelanggan</h2>
+                <div class="review-form">
+                    <h3>Berikan Ulasan Anda</h3>
+                    <form id="reviewForm">
+                        <div class="form-group">
+                            <label for="reviewProduct">Pilih Produk:</label>
+                            <select id="reviewProduct" required>
+                                <option value="">-- Pilih Produk --</option>
+                                <option value="SSH SG">SSH SG</option>
+                                <option value="VMESS SG">VMESS SG</option>
+                                <option value="VLESS SG">VLESS SG</option>
+                                <option value="TROJAN SG">TROJAN SG</option>
+                                <option value="SSH ID">SSH ID</option>
+                                <option value="VMESS ID-NEVA">VMESS ID-NEVA</option>
+                                <option value="VLESS ID-NEVA">VLESS ID-NEVA</option>
+                                <option value="TROJAN ID-NEVA">TROJAN ID-NEVA</option>
+                                <option value="UDP-ZIVPN">UDP-ZIVPN</option>
+                                <option value="XL Conference">XL Conference</option>
+                                <option value="XL EDU">XL EDU</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="reviewEmail">Email Anda:</label>
+                            <input type="email" id="reviewEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reviewText">Ulasan:</label>
+                            <textarea id="reviewText" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Kirim Ulasan</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CYBER TUNNEL STORE</h3>
+                    <p>Solusi internet mudah dan murah dengan full garansi</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Kontak</h3>
+                    <div class="social-links">
+                        <a href="https://wa.me/6287816665405" class="social-link">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </a>
+                        <a href="https://t.me/cyber_tunneell" class="social-link">
+                            <i class="fab fa-telegram"></i> Telegram
+                        </a>
+                        <a href="https://saluran.ctvpn.site" class="social-link">
+                            <i class="fab fa-whatsapp"></i> Saluran WhatsApp
+                        </a>
+                        <a href="https://testimony.tcvpn.site" class="social-link">
+                            <i class="fas fa-comments"></i> Testimony
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CYBER TUNNEL STORE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Admin Modal -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Admin Login</h2>
+                <span class="close" onclick="closeAdminModal()">&times;</span>
+            </div>
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label for="adminUsername">Username:</label>
+                    <input type="text" id="adminUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Password:</label>
+                    <input type="password" id="adminPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="admin-panel" style="display: none;">
+        <div class="admin-header">
+            <h2>Admin Panel</h2>
+            <button class="logout-btn" onclick="logoutAdmin()">Logout</button>
+        </div>
+        <div class="admin-content">
+            <div class="admin-section">
+                <h3>Manajemen Produk</h3>
+                <button class="btn btn-primary" onclick="showAddProductForm()">Tambah Produk</button>
+                <div id="productList" class="product-list">
+                    <!-- Products will be loaded here -->
+                </div>
+            </div>
+            <div class="admin-section">
+                <h3>Pengaturan Kontak</h3>
+                <form id="settingsForm">
+                    <div class="form-group">
+                        <label for="whatsappContact">WhatsApp:</label>
+                        <input type="text" id="whatsappContact" value="6287816665405">
+                    </div>
+                    <div class="form-group">
+                        <label for="telegramLink">Telegram:</label>
+                        <input type="text" id="telegramLink" value="https://t.me/cyber_tunneell">
+                    </div>
+                    <div class="form-group">
+                        <label for="saluranLink">Saluran WhatsApp:</label>
+                        <input type="text" id="saluranLink" value="https://saluran.ctvpn.site">
+                    </div>
+                    <div class="form-group">
+                        <label for="testimonyLink">Testimony:</label>
+                        <input type="text" id="testimonyLink" value="https://testimony.tcvpn.site">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Simpan Pengaturan</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Checkout</h2>
+                <span class="close" onclick="closeCheckoutModal()">&times;</span>
+            </div>
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label for="customerName">Nama Kartu:</label>
+                    <input type="text" id="customerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerAddress">Alamat/TKP:</label>
+                    <input type="text" id="customerAddress" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerPhone">Nomor HP:</label>
+                    <input type="tel" id="customerPhone" required>
+                </div>
+                <div class="order-summary">
+                    <h3>Ringkasan Pesanan:</h3>
+                    <div id="orderSummary"></div>
+                </div>
+                <button type="submit" class="btn btn-primary">Kirim ke WhatsApp</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
